@@ -44,7 +44,7 @@
 	display: block;
 	font-family: var(--mallow-font-serif);
 	font-size: 1.75rem;
-	font-weight: 400;
+	font-weight: 500;
 	line-height: 1.2;
 	letter-spacing: -0.005em;
 	padding: 0;
@@ -94,10 +94,12 @@
 	overflow: hidden;
 	line-height: 1.9;
 	letter-spacing: 0;
+	font-weight: 400;
 	color: var(--mallow-color-text);
 	font-family: var(--notebook-font-family);
 	font-size: var(--notebook-font-size);
 	tab-size: 4;
+	field-sizing: content;
 
 	&::placeholder {
 		opacity: 1;
@@ -120,6 +122,7 @@
 .notebook.l-note .paper {
 	min-height: 100px;
 	line-height: 1.72;
+	font-size: 1rem;
 }
 
 textarea.paper:focus {

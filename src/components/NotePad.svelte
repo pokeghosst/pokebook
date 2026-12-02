@@ -70,7 +70,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			oninput={handleNoteChange}
 			class="paper"
 			id="note-textarea"
-			style={`font-size: ${fontSize.value}px`}
 			bind:this={noteTextarea}></textarea>
 	</div>
 </div>

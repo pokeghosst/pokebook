@@ -59,7 +59,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 	>
 		<Menu />
 	</button>
-	<span class="header-wordmark">Poke!Book</span>
 	{#if activeLanguage.value === 'en'}
 		<div class="header-icons">
 			<button

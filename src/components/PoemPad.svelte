@@ -49,22 +49,21 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 	let poemTextarea: HTMLTextAreaElement;
 
 	$effect(() => {
-		(poem.name, autoResizeNotebook());
+		// (poem.name, autoResizeNotebook());
 	});
 
 	$effect(() => {
-		(poem.text, autoResizeNotebook());
+		// (poem.text, autoResizeNotebook());
 	});
 
 	onMount(() => {
 		// Resize the notebook when switching between single/dual panes
-		const resizeObserver = new ResizeObserver(autoResizeNotebook);
-		resizeObserver.observe(poemTextarea);
-
-		return () => {
-			resizeObserver.unobserve(poemTextarea);
-			resizeObserver.disconnect();
-		};
+		// const resizeObserver = new ResizeObserver(autoResizeNotebook);
+		// resizeObserver.observe(poemTextarea);
+		// return () => {
+		// 	resizeObserver.unobserve(poemTextarea);
+		// 	resizeObserver.disconnect();
+		// };
 	});
 
 	async function autoResizeNotebook() {
@@ -101,7 +100,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 <!-- TODO: https://codeberg.org/psuite/pokebook/issues/81 -->
 {#snippet syllableLine(syllableCount: number, line: string)}
-	<div style="font-size: {fontSize.value}px; padding: 0; margin-top: 0; margin-bottom: 0">
+	<div>
 		<span class="poem-syllable-count" style="margin-left: 12px">{syllableCount || ''}</span
 		>{#if line}<span style="color: transparent">{line}</span>{:else}<br />{/if}
 	</div>
@@ -139,7 +138,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			oninput={handleTextChange}
 			class="paper {justification.value} {pokehelp.value ? 'l-padded-for-pokehelp' : ''}"
 			id="poem-textarea"
-			style="font-size: {fontSize.value}px"
 			bind:this={poemTextarea}></textarea>
 	</div>
 </div>
