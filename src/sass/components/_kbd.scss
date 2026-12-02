@@ -1,11 +1,13 @@
 kbd {
-	border-radius: 5px;
-	margin: 4px;
-	padding: 0 5px;
-	font-size: 12px;
-	min-width: 8px;
-	text-align: center;
 	display: inline-block;
-	box-shadow: 0 1px 1px var(--border-color-darker);
-	border: 1px solid var(--base-color);
+	min-width: 8px;
+	margin: 2px;
+	padding: 2px 6px;
+	border-radius: var(--mallow-radius-control);
+	border: 1px solid var(--mallow-color-border-subtle);
+	background: var(--mallow-color-selection-bg);
+	color: var(--mallow-color-text);
+	font-family: var(--mallow-font-mono);
+	font-size: 0.75rem;
+	text-align: center;
 }

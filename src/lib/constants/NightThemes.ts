@@ -1,4 +1,5 @@
 export const nightThemes = [
+	{ value: 'mallow', label: 'themes.mallowNight' },
 	{ value: 'chocolate', label: 'themes.chocolate' },
 	{ value: 'black-lobelia', label: 'themes.blackLobelia' },
 	{ value: 'red-velvet', label: 'themes.redVelvet' },

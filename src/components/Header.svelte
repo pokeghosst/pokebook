@@ -3,8 +3,8 @@ PokeBook -- Pokeghost's poetry noteBook
 Copyright (C) 2023-2024, 2026 Pokeghost.
 
 PokeBook is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
 PokeBook is distributed in the hope that it will be useful,
@@ -18,13 +18,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
 	import { activeLanguage, sidebarOpen, pokehelp } from '$lib/state.svelte';
+	import { t } from '$lib/translations';
 	import hotkeys from 'hotkeys-js';
 	import Menu from 'lucide-svelte/icons/menu';
 	import PencilRuler from 'lucide-svelte/icons/pencil-ruler';
 	import { onDestroy, onMount } from 'svelte';
 
 	onMount(() => {
-		// TODO: Extract hotkey-related logic into separate function possibly
 		hotkeys.filter = function () {
 			return true;
 		};
@@ -52,12 +52,22 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <div class="header-nav-wrapper">
-	<button onclick={toggleSidebar}>
+	<button
+		class="header-icon-button"
+		onclick={toggleSidebar}
+		aria-label={$t('hotkeys.toggleSidebar')}
+	>
 		<Menu />
 	</button>
+	<span class="header-wordmark">Poke!Book</span>
 	{#if activeLanguage.value === 'en'}
 		<div class="header-icons">
-			<button onclick={() => togglePokeHelp()}><PencilRuler strokeWidth={1.7} /></button>
+			<button
+				class="header-icon-button"
+				onclick={() => togglePokeHelp()}
+				aria-label={$t('hotkeys.pokeHelp')}
+				aria-pressed={pokehelp.value}><PencilRuler strokeWidth={1.7} /></button
+			>
 		</div>
 	{/if}
 </div>

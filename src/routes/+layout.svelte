@@ -3,8 +3,8 @@ PokeBook -- Pokeghost's poetry noteBook
 Copyright (C) 2023-2024, 2026 Pokeghost.
 
 PokeBook is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
 PokeBook is distributed in the hope that it will be useful,
@@ -51,6 +51,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 	$effect(() => {
 		(themeMode.value, dayTheme.value, nightTheme.value, updateTheme());
+
+		return () => removeAutoListener?.();
 	});
 
 	onMount(() => {
@@ -64,36 +66,30 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 	let webManifestLink = $derived(pwaInfo ? pwaInfo.webManifest.linkTag : '');
 
+	let removeAutoListener: (() => void) | undefined;
+
 	function updateTheme() {
-		document.documentElement.className = '';
+		const root = document.documentElement;
+		root.className = '';
 
-		switch (themeMode.value) {
-			case 'day': {
-				document.documentElement.classList.add(dayTheme.value || 'vanilla');
-				break;
+		const applyTheme = (dark: boolean) => {
+			root.dataset.mallowTheme = dark ? 'dark' : 'light';
+
+			const chosenTheme = (dark ? nightTheme.value : dayTheme.value) || 'mallow';
+			if (chosenTheme !== 'mallow') {
+				root.classList.add(chosenTheme);
 			}
-			case 'night': {
-				document.documentElement.classList.add('dark');
-				document.documentElement.classList.add(nightTheme.value || 'chocolate');
-				break;
-			}
-			case 'auto': {
-				const prefersDark = window.matchMedia('(prefers-color-scheme:dark)');
+		};
 
-				const applyAutoTheme = () => {
-					document.documentElement.className = '';
-
-					if (prefersDark.matches) {
-						document.documentElement.classList.add(nightTheme.value || 'chocolate');
-					} else {
-						document.documentElement.classList.add(dayTheme.value || 'vanilla');
-					}
-				};
-
-				applyAutoTheme();
-				prefersDark.addEventListener('change', applyAutoTheme);
-				break;
-			}
+		if (themeMode.value === 'auto') {
+			const prefersDark = window.matchMedia('(prefers-color-scheme:dark)');
+			applyTheme(prefersDark.matches);
+			const applyAutoTheme = () => updateTheme();
+			prefersDark.addEventListener('change', applyAutoTheme);
+			removeAutoListener = () => prefersDark.removeEventListener('change', applyAutoTheme);
+		} else {
+			applyTheme(themeMode.value === 'night');
+			removeAutoListener = undefined;
 		}
 	}
 </script>
@@ -124,10 +120,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 <Sidebar />
 
 <div class="main-wrapper {sidebarOpen.value ? 'l-sidebar-open' : ''}">
+	<Header />
 	<main>
-		<div>
-			<Header />
-			{@render children?.()}
-		</div>
+		{@render children?.()}
 	</main>
 </div>

@@ -1,29 +1,27 @@
-@use '../vendors/mq';
-
 .notebook-container {
-	width: 100%;
-	grid-column: span 1 / span 1;
-	margin-bottom: 1.5rem;
-	vertical-align: top;
-	position: relative;
-	display: inline-block;
+	min-width: 0;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--mallow-color-border-subtle) transparent;
+}
 
-	@include mq.mq($until: seedling) {
-		width: 87vw;
-	}
+.notebook-container + .notebook-container {
+	border-left: 1px solid var(--mallow-color-border-subtle);
 }
 
 .notebook-container-toolbar {
 	position: absolute;
-	right: 0.5rem;
-	top: 0.5rem;
+	right: var(--mallow-space-2);
+	top: var(--mallow-space-2);
 	z-index: 10;
 
 	> div {
 		display: flex;
 
 		button {
-			margin-right: 0.25rem;
+			margin-right: var(--mallow-space-1);
 		}
 	}
 }

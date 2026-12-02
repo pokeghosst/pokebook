@@ -1,4 +1,4 @@
-<div style="padding: 2rem">
+<div class="static-page">
 	<h1>Privacy Policy</h1>
 	<h2>Last updated March 14, 2024</h2>
 	<br />

@@ -1,18 +1,41 @@
 .settings-select {
 	position: relative;
+	margin-bottom: var(--mallow-space-5);
+}
+
+.settings-select label {
+	display: block;
+	font-family: var(--mallow-font-sans);
+	font-size: var(--mallow-type-control-size);
+	font-weight: var(--mallow-type-control-weight);
+	line-height: var(--mallow-type-control-leading);
+	margin-bottom: var(--mallow-space-2);
+	color: var(--mallow-color-text);
 }
 
 .settings-select select {
 	cursor: pointer;
 	display: block;
 	width: 100%;
-	padding: 0.5rem 2.5rem 0.5rem 0.75rem;
-	border-radius: 8px;
-	margin-top: 0.5rem;
-	margin-bottom: 1rem;
-	outline: 1px solid var(--border-color-darker);
-	background-color: var(--select-background);
-	color: var(--select-text-color);
+	min-height: 44px;
+	padding: 7px 28px 7px 12px;
+	border-radius: var(--mallow-radius-control);
+	border: var(--mallow-border-width) solid var(--mallow-color-border-control);
+	background-color: var(--mallow-color-surface);
+	color: var(--mallow-color-text);
+	font-family: var(--mallow-font-sans);
+	font-size: 1rem;
+	line-height: 1.55;
+	transition: border-color var(--mallow-motion-fast) var(--mallow-motion-ease);
+
+	&:hover {
+		border-color: var(--mallow-color-action);
+	}
+
+	&:focus-visible {
+		outline: var(--mallow-focus-width) solid var(--mallow-color-focus);
+		outline-offset: var(--mallow-focus-offset);
+	}
 }
 
 .settings-select-chevron-wrapper {
@@ -23,12 +46,13 @@
 	right: 0;
 	display: flex;
 	align-items: center;
-	padding-left: 0.5rem;
-	padding-right: 0.5rem;
+	padding-left: var(--mallow-space-2);
+	padding-right: var(--mallow-space-3);
 	margin-top: 2rem;
+	color: var(--mallow-color-text-muted);
 }
 
 .settings-select svg {
-	width: 20px;
-	height: 20px;
+	width: 18px;
+	height: 18px;
 }

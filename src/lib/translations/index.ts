@@ -1,4 +1,4 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import i18n, { type Config } from 'sveltekit-i18n';
 import lang from './lang.json';
 

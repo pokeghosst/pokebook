@@ -1,5 +1,8 @@
 @use './abstracts/mq-settings';
 
+@use 'tokens/mallow';
+@use 'tokens/bridge';
+
 @use 'variables/font-variables';
 @use 'abstracts/mixins';
 
@@ -30,9 +33,11 @@
 
 @use 'pages/settings';
 @use 'pages/stash';
+@use 'pages/static';
 
 @use 'components/notebook-container';
 @use 'components/notebook';
+@use 'components/panel-switch';
 @use 'components/settings-select';
 @use 'components/list';
 @use 'components/placeholder-text';
@@ -152,4 +157,14 @@
 
 .workspace.jphand {
 	@include mixins.spread-map(font-classes.$font-family-jphand);
+}
+
+.workspace.serif {
+	--notebook-font-family: 'EB Garamond', 'Alegreya', Georgia, serif;
+	--notebook-font-size: 1.125rem;
+}
+
+.workspace.sans {
+	--notebook-font-family: 'Alegreya Sans', sans-serif;
+	--notebook-font-size: 1.0625rem;
 }

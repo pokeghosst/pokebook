@@ -137,15 +137,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 {:else}
 	<Workspace>
 		{#snippet toolbar()}
-			<button class="button" onclick={stashPoem} disabled={!isPoemNotEmpty}
+			<button class="button button--primary" onclick={stashPoem} disabled={!isPoemNotEmpty}
 				><Save /> {$t('workspace.savePoem')}</button
 			>
 			<button
-				class="button"
+				class="button button--secondary"
 				onclick={() => sharePoem(poem.name, poem.text, $t('toasts.poemCopiedToClipboard'))}
 				disabled={!isPoemNotEmpty}><Share2 /> {$t('workspace.sharePoem')}</button
 			>
-			<button class="button" onclick={forgetDraft}><Trash2 /> {$t('workspace.forgetPoem')}</button>
+			<button class="button button--danger" onclick={forgetDraft}
+				><Trash2 /> {$t('workspace.forgetPoem')}</button
+			>
 		{/snippet}
 	</Workspace>
 {/if}

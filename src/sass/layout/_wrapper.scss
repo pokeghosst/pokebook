@@ -1,26 +1,30 @@
-@use '../vendors/mq';
-
 .main-wrapper {
+	position: relative;
 	z-index: 10;
-	display: flex;
-	flex-direction: column;
-	min-height: 100vh;
-
-	@include mq.mq(sprout) {
-		&.l-sidebar-open {
-			margin-left: 250px;
-			width: calc(100% - 250px);
-		}
-	}
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	height: calc(100% - 12px);
+	margin: 6px;
+	background: var(--mallow-color-surface);
+	border: 1px solid var(--mallow-color-border-subtle);
+	border-radius: var(--mallow-radius-overlay);
+	box-shadow: var(--mallow-shadow-overlay);
+	overflow: hidden;
 
 	main {
 		display: flex;
 		flex-direction: column;
-		flex: 1 1 0;
+		min-width: 0;
+		min-height: 0;
 	}
+}
 
-	footer {
-		padding-top: 1rem;
-		padding-bottom: 1rem;
+@media (max-width: 800px) {
+	.main-wrapper {
+		height: 100%;
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
 	}
 }

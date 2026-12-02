@@ -1,4 +1,4 @@
-<div style="padding: 2rem">
+<div class="static-page">
 	<h1>Terms of Service</h1>
 	<h2>Last updated February 7, 2024</h2>
 	<br />

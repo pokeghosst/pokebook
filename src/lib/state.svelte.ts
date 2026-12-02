@@ -67,16 +67,16 @@ function usePreferences<K extends keyof State>(key: K, defaultValue: State[K]) {
 }
 
 export const activeLanguage = usePreferences('active_language', 'en');
-export const dayTheme = usePreferences('day_theme', 'neo-day');
+export const dayTheme = usePreferences('day_theme', 'mallow');
 export const fullWidthPad = usePreferences('full_width_pad', false);
 export const sidebarOpen = usePreferences('sidebar_open', false);
-export const nightTheme = usePreferences('night_theme', 'neo-night');
+export const nightTheme = usePreferences('night_theme', 'mallow');
 export const justification = usePreferences('poem_justification', 'left');
 export const pokehelp = usePreferences('pokehelp_active', false);
 export const themeMode = usePreferences('theme_mode', 'auto');
 export const padPositions = usePreferences('writing_pads_state', [0, 1]);
-export const font = usePreferences('notebook_font', 'halogen');
-export const fontSize = usePreferences('notebook_font_size', 16);
+export const font = usePreferences('notebook_font', 'serif');
+export const fontSize = usePreferences('notebook_font_size', 18);
 export const safeToClose = usePreferences('safe_to_close', true);
 export const currentPoemUri = usePreferences('current_poem_uri', '');
 export const latestSeenVersion = usePreferences('latest_seen_version', null);

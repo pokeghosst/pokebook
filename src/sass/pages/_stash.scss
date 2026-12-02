@@ -1,15 +1,68 @@
 .poem-list {
-	padding-left: 2rem;
-	padding-right: 2rem;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	width: 100%;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: var(--mallow-space-3) var(--mallow-space-5) 120px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--mallow-color-border-subtle) transparent;
+
+	.list-item {
+		display: block;
+		padding: 0;
+		border-radius: 0;
+		border-bottom: 1px solid var(--mallow-color-border-subtle);
+	}
 
 	button {
 		width: 100%;
 		display: flex;
 		justify-content: space-between;
-		padding: 1rem;
+		align-items: flex-start;
+		gap: var(--mallow-space-4);
+		padding: var(--mallow-space-4) var(--mallow-space-2);
+		text-align: left;
+		border-radius: 0;
+
+		&:hover {
+			background: var(--mallow-color-selection-bg);
+		}
 	}
 
-	.list-item {
-		padding: 0;
+	.list-poem {
+		min-width: 0;
+		flex: 1;
+
+		&-name {
+			font-family: var(--mallow-font-serif);
+			font-size: 1.375rem;
+			line-height: 1.25;
+			color: var(--mallow-color-text);
+			overflow-wrap: anywhere;
+		}
+
+		&-snippet {
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+			margin-top: var(--mallow-space-1);
+			color: var(--mallow-color-text-muted);
+			font-family: var(--mallow-font-serif);
+			font-size: 1rem;
+			line-height: 1.5;
+		}
+
+		&-time {
+			flex: none;
+			min-width: 0;
+			font: 400 0.75rem/1.5 var(--mallow-font-mono);
+			color: var(--mallow-color-text-muted);
+			white-space: nowrap;
+		}
 	}
 }

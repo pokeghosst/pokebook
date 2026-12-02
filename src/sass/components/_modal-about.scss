@@ -1,12 +1,15 @@
 .modal-about {
 	text-align: center;
+
 	h1 {
-		font-family: 'Lovelace';
+		font-family: var(--mallow-font-serif);
 		font-size: 2rem;
-		font-weight: bold;
+		line-height: 1.15;
 	}
+
 	small {
 		font-size: 95%;
+		color: var(--mallow-color-text-muted);
 	}
 }
 
@@ -14,19 +17,25 @@
 	margin: 20px auto;
 	width: 100%;
 	max-width: 350px;
+	list-style: none;
+	padding: 0;
 
 	li {
 		text-align: left;
-		border-bottom: 1px solid var(--border-color);
-		display: flex;
-
-		a {
-			width: 100%;
-			padding: 7px 2px;
-		}
+		border-bottom: 1px solid var(--mallow-color-border-subtle);
 
 		&:first-child {
-			border-top: 1px solid var(--border-color);
+			border-top: 1px solid var(--mallow-color-border-subtle);
+		}
+
+		a {
+			display: block;
+			width: 100%;
+			padding: var(--mallow-space-2) 2px;
+		}
+
+		a:hover {
+			background: var(--mallow-color-selection-bg);
 		}
 	}
 }
@@ -37,4 +46,5 @@
 
 .about-bottom {
 	font-size: 95%;
+	color: var(--mallow-color-text-muted);
 }

@@ -1,29 +1,105 @@
 .button {
-	display: flex;
-	gap: 8px;
+	display: inline-flex;
 	align-items: center;
-	cursor: pointer;
-	padding: 0.35rem;
-	border-radius: 4px;
-	outline: 1px solid var(--border-color-darker);
-	background-color: var(--select-background);
-	color: var(--select-text-color);
+	justify-content: center;
+	gap: var(--mallow-space-2);
+	min-height: 44px;
+	padding: 10px 20px;
+	font-family: var(--mallow-font-sans);
+	font-size: var(--mallow-type-control-size);
+	line-height: 1.4;
+	font-weight: var(--mallow-type-control-weight);
+	border-radius: var(--mallow-radius-control);
+	border: var(--mallow-border-width) solid var(--mallow-color-border-subtle);
+	background: transparent;
+	color: var(--mallow-color-text);
+	white-space: nowrap;
+	transition:
+		background var(--mallow-motion-fast) var(--mallow-motion-ease),
+		color var(--mallow-motion-fast) var(--mallow-motion-ease),
+		border-color var(--mallow-motion-fast) var(--mallow-motion-ease);
 
 	> svg {
 		width: 16px;
 		height: 16px;
+		flex: none;
+	}
+
+	&:hover {
+		background: var(--mallow-color-selection-bg);
 	}
 
 	&:disabled {
-		opacity: 0.7;
-		cursor: default;
+		background: var(--mallow-color-disabled-bg);
+		color: var(--mallow-color-disabled-text);
+		border-color: var(--mallow-color-disabled-bg);
+		cursor: not-allowed;
+	}
+}
+
+.button--primary {
+	background: var(--mallow-button-primary-bg);
+	color: var(--mallow-button-primary-text);
+	border-color: var(--mallow-color-action);
+
+	&:hover {
+		background: var(--mallow-color-action-hover);
+		border-color: var(--mallow-color-action-hover);
 	}
 
-	&:hover and &:not(:disabled),
-	&.active {
-		background-color: var(--list-item-hover-color);
-		outline: none;
-		color: var(--base-color);
-		outline: 1px solid var(--border-color-darker);
+	&:active {
+		background: var(--mallow-color-action-pressed);
+		border-color: var(--mallow-color-action-pressed);
+	}
+
+	&:disabled {
+		background: var(--mallow-color-disabled-bg);
+		color: var(--mallow-color-disabled-text);
+		border-color: var(--mallow-color-disabled-bg);
+	}
+}
+
+.button--secondary {
+	background: transparent;
+	color: var(--mallow-color-action);
+	border-color: var(--mallow-color-border-control);
+
+	&:hover {
+		background: var(--mallow-color-selection-bg);
+	}
+
+	&:disabled {
+		background: var(--mallow-color-disabled-bg);
+		color: var(--mallow-color-disabled-text);
+		border-color: var(--mallow-color-disabled-bg);
+	}
+}
+
+.button--danger {
+	background: var(--mallow-error-text);
+	color: var(--mallow-color-surface);
+	border-color: var(--mallow-error-text);
+
+	&:hover {
+		background: color-mix(in srgb, var(--mallow-error-text) 85%, var(--mallow-ref-ink));
+		border-color: color-mix(in srgb, var(--mallow-error-text) 85%, var(--mallow-ref-ink));
+	}
+
+	&:active {
+		background: color-mix(in srgb, var(--mallow-error-text) 75%, var(--mallow-ref-ink));
+		border-color: color-mix(in srgb, var(--mallow-error-text) 75%, var(--mallow-ref-ink));
+	}
+
+	&:disabled {
+		background: var(--mallow-color-disabled-bg);
+		color: var(--mallow-color-disabled-text);
+		border-color: var(--mallow-color-disabled-bg);
+	}
+}
+
+@media (max-width: 800px) {
+	.toolbar .button {
+		min-height: 40px;
+		padding: 8px 14px;
 	}
 }

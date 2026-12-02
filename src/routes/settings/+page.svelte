@@ -56,6 +56,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <div class="settings-container">
+	<h2 class="page-title">{$t('menu.settings')}</h2>
 	<SettingsSelect
 		parameterName="themeMode"
 		labelName={$t('settings.themeMode')}

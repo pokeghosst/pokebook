@@ -1,90 +1,145 @@
-@use '../vendors/mq';
-
 .notebook {
-	@include mq.mq($until: seedling) {
-		flex: none;
+	min-width: 0;
+}
+
+.notebook.l-poem {
+	padding: 32px 40px 120px 56px;
+}
+
+.notebook.l-note {
+	padding: 28px 32px 120px;
+}
+
+@media (max-width: 1100px) {
+	.notebook.l-poem {
+		padding: 32px 28px 120px 44px;
 	}
 
-	textarea.left {
-		text-align: left;
-	}
-
-	textarea.center {
-		text-align: center;
-	}
-
-	textarea.right {
-		text-align: right;
-	}
-
-	textarea,
-	.paper-highlight-overlay,
-	.poem-syllable-rows {
-		font-family: var(--notebook-font-family);
-		font-size: var(--notebook-font-size);
+	.notebook.l-note {
+		padding: 28px 24px 120px;
 	}
 }
 
-.notebook-header {
-	width: 100%;
-	height: 50px;
-	line-height: 50px;
-	border-radius: 5px 5px 0 0;
-	padding-left: 1.25rem;
-	font-weight: 700;
-	overflow: hidden;
-	position: relative;
-	z-index: 1;
-	opacity: 1;
-	background-color: var(--notebook-header-bg);
-	color: var(--notebook-header-color);
-	-webkit-text-fill-color: var(--notebook-header-color);
+@media (max-width: 800px) {
+	.notebook.l-poem {
+		padding: 24px 20px calc(96px + env(safe-area-inset-bottom, 0px)) 40px;
+	}
+
+	.notebook.l-note {
+		padding: 24px 24px calc(96px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+.notebook-heading {
+	display: flex;
+	align-items: baseline;
+	gap: 20px;
+	margin-bottom: 22px;
+	min-width: 0;
+}
+
+.notebook.l-poem .notebook-header {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: block;
+	font-family: var(--mallow-font-serif);
+	font-size: 1.75rem;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.005em;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: var(--mallow-color-text);
+	overflow-wrap: anywhere;
 
 	&::placeholder {
-		opacity: 0.5;
+		opacity: 1;
+		color: var(--mallow-color-text-muted);
 	}
+
+	&:focus {
+		outline: none;
+		box-shadow: 0 1px 0 var(--mallow-color-border-control);
+	}
+}
+
+.notebook.l-note .notebook-header {
+	margin: 0 0 20px;
+	font: 400 0.75rem/1.5 var(--mallow-font-mono);
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	color: var(--mallow-color-text-muted);
+}
+
+.poem-stats {
+	flex: none;
+	font: 400 0.75rem/1.5 var(--mallow-font-mono);
+	letter-spacing: 0.065em;
+	text-transform: uppercase;
+	color: var(--mallow-color-text-muted);
+	text-align: right;
+	white-space: nowrap;
 }
 
 .paper {
+	display: block;
 	width: 100%;
-	padding: 34px;
-	line-height: 30px;
-	overflow-y: hidden;
+	min-height: 180px;
+	padding: 0;
+	margin: 0;
+	background: none;
+	border: 0;
 	resize: none;
-	min-height: 60vh;
-	background: repeating-linear-gradient(
-		var(--notebook-paper-background),
-		var(--notebook-paper-background) 29px,
-		var(--notebook-paper-line) 29px,
-		var(--notebook-paper-line) 30px
-	);
-	box-shadow:
-		0 1px 1px var(--notebook-box-shadow-line),
-		0 10px 0 -5px var(--notebook-box-shadow-bg),
-		0 10px 1px -4px var(--notebook-box-shadow-line),
-		0 20px 0 -10px var(--notebook-box-shadow-bg),
-		0 20px 1px -9px var(--notebook-box-shadow-line);
-	color: var(--notebook-text-color);
+	overflow: hidden;
+	line-height: 1.9;
+	letter-spacing: 0;
+	color: var(--mallow-color-text);
+	font-family: var(--notebook-font-family);
+	font-size: var(--notebook-font-size);
+	tab-size: 4;
+
+	&::placeholder {
+		opacity: 1;
+		color: var(--mallow-color-text-muted);
+	}
+
+	&.left {
+		text-align: left;
+	}
+
+	&.center {
+		text-align: center;
+	}
+
+	&.right {
+		text-align: right;
+	}
+}
+
+.notebook.l-note .paper {
+	min-height: 100px;
+	line-height: 1.72;
+}
+
+textarea.paper:focus {
+	outline: none;
+}
+
+textarea.paper:focus-visible {
+	outline: 1px solid var(--mallow-color-border-control);
+	outline-offset: 12px;
 }
 
 .notebook-paper-overlay {
 	position: absolute;
-	user-select: none;
+	inset: 0;
+	padding: 0 0 0 55px;
+	line-height: 1.9;
 	white-space: pre-wrap;
-	height: 100%;
-	width: 100%;
-	line-height: 30px;
-	padding: 34px 34.1px 34px 55px;
 	z-index: 1;
-	top: 0;
-	bottom: 0;
-	left: 0;
-	right: 0;
 	pointer-events: none;
-}
-
-.paper-highlight-overlay {
-	color: transparent;
+	user-select: none;
 }
 
 .l-padded-for-pokehelp {
@@ -96,26 +151,17 @@
 	position: relative;
 }
 
-.poem-stats {
-	position: absolute;
-	z-index: 1;
-	right: 5px;
-	top: 5px;
-	color: var(--notebook-text-color);
-}
-
 .poem-syllable-count {
-	// margin-left: -45px;
 	position: absolute;
 	left: 0;
+	font: 400 0.75rem/1.9 var(--mallow-font-mono);
+	color: var(--mallow-color-text-muted);
 }
 
 .poem-syllable-rows {
 	opacity: 0.5;
-	color: var(--notebook-text-color);
+	color: var(--mallow-color-text-muted);
 }
-
-// Neo theme overrides
 
 .neo-day,
 .neo-night {

@@ -140,11 +140,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 	<Workspace>
 		{#snippet toolbar()}
 			<button
-				class="button"
+				class="button button--secondary"
 				onclick={() => sharePoem(poem.name, poem.text, $t('toasts.poemCopiedToClipboard'))}
 				><Share2 /> {$t('workspace.sharePoem')}</button
 			>
-			<button class="button" onclick={deletePoemAction}
+			<button class="button button--danger" onclick={deletePoemAction}
 				><Trash2 /> {$t('workspace.forgetPoem')}</button
 			>
 		{/snippet}

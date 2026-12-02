@@ -1,11 +1,16 @@
 .modal-version {
 	h2 {
-		font-size: 1.35rem;
+		font-family: var(--mallow-font-serif);
+		font-size: var(--mallow-type-heading-3-size);
 		text-align: center;
 	}
 
 	li {
-		border-bottom: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--mallow-color-border-subtle);
 		padding: 0.55rem 1rem;
+	}
+
+	ul {
+		list-style: none;
 	}
 }

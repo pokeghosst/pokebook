@@ -1,4 +1,8 @@
-import { StorageProvider } from '$lib/enums/StorageProvider';
+enum StorageProvider {
+	Dropbox = 'dropbox',
+	Google = 'google',
+	Local = 'local'
+}
 
 export const storageOptions = (() => {
 	const storageOptions: { value: string; label: string }[] = [];

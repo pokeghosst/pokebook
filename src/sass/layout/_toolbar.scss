@@ -1,12 +1,14 @@
 .toolbar {
-	white-space: nowrap;
-	width: 100%;
-	margin: 0 auto;
 	position: fixed;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: calc(var(--mallow-space-4) + env(safe-area-inset-bottom, 0px));
 	z-index: 20;
-	background-color: var(--base-background);
-	bottom: 0;
-	padding: 14px 4%;
-	overflow-x: auto;
-	border-top: 1px solid var(--border-color);
+	max-width: calc(100% - var(--mallow-space-4));
+}
+
+@media (max-width: 800px) {
+	.toolbar {
+		bottom: calc(var(--mallow-space-3) + env(safe-area-inset-bottom, 0px));
+	}
 }

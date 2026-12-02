@@ -1,0 +1,144 @@
+:root {
+	color-scheme: light;
+	--mallow-ref-paper: #f6f2e9;
+	--mallow-ref-ink: #292722;
+	--mallow-ref-mulberry: #7c5265;
+	--mallow-ref-stone: #ded7cb;
+	--mallow-ref-surface: #fdfbf7;
+	--mallow-ref-muted: #716b64;
+	--mallow-ref-line: #9a7e8c;
+	--mallow-ref-tint: #ece2e3;
+	--mallow-ref-hover: #684253;
+	--mallow-ref-pressed: #563747;
+	--mallow-ref-disabledBg: #eee8df;
+	--mallow-ref-disabledText: #696159;
+	--mallow-color-canvas: #f6f2e9;
+	--mallow-color-surface: #fdfbf7;
+	--mallow-color-text: #292722;
+	--mallow-color-text-muted: #716b64;
+	--mallow-color-action: #7c5265;
+	--mallow-color-on-action: #f6f2e9;
+	--mallow-color-action-hover: #684253;
+	--mallow-color-action-pressed: #563747;
+	--mallow-color-selection-bg: #ece2e3;
+	--mallow-color-selection-text: #684253;
+	--mallow-color-border-subtle: #ded7cb;
+	--mallow-color-border-control: #9a7e8c;
+	--mallow-color-focus: #7c5265;
+	--mallow-color-disabled-bg: #eee8df;
+	--mallow-color-disabled-text: #696159;
+	--mallow-success-text: #496453;
+	--mallow-success-bg: #e8eee7;
+	--mallow-warning-text: #805b21;
+	--mallow-warning-bg: #f7ebd4;
+	--mallow-error-text: #963f46;
+	--mallow-error-bg: #f5e7e6;
+	--mallow-info-text: #466575;
+	--mallow-info-bg: #e8eef1;
+	--mallow-font-serif: 'Alegreya', Georgia, serif;
+	--mallow-font-sans: 'Alegreya Sans', sans-serif;
+	--mallow-font-mono: 'IBM Plex Mono', monospace;
+	--mallow-space-1: 0.25rem;
+	--mallow-space-2: 0.5rem;
+	--mallow-space-3: 0.75rem;
+	--mallow-space-4: 1rem;
+	--mallow-space-5: 1.5rem;
+	--mallow-space-6: 2rem;
+	--mallow-space-7: 3rem;
+	--mallow-space-8: 4rem;
+	--mallow-type-display-size: 4rem;
+	--mallow-type-display-leading: 4.25rem;
+	--mallow-type-display-weight: 400;
+	--mallow-type-heading-1-size: 3rem;
+	--mallow-type-heading-1-leading: 3.375rem;
+	--mallow-type-heading-1-weight: 400;
+	--mallow-type-heading-2-size: 2rem;
+	--mallow-type-heading-2-leading: 2.5rem;
+	--mallow-type-heading-2-weight: 400;
+	--mallow-type-heading-3-size: 1.5rem;
+	--mallow-type-heading-3-leading: 2rem;
+	--mallow-type-heading-3-weight: 400;
+	--mallow-type-reading-size: 1.375rem;
+	--mallow-type-reading-leading: 2.125rem;
+	--mallow-type-reading-weight: 400;
+	--mallow-type-body-size: 1.125rem;
+	--mallow-type-body-leading: 1.75rem;
+	--mallow-type-body-weight: 400;
+	--mallow-type-control-size: 1rem;
+	--mallow-type-control-leading: 1.5rem;
+	--mallow-type-control-weight: 500;
+	--mallow-type-caption-size: 0.875rem;
+	--mallow-type-caption-leading: 1.25rem;
+	--mallow-type-caption-weight: 400;
+	--mallow-border-width: 1px;
+	--mallow-focus-width: 2px;
+	--mallow-focus-offset: 2px;
+	--mallow-button-primary-bg: var(--mallow-color-action);
+	--mallow-button-primary-text: var(--mallow-color-on-action);
+	--mallow-radius-control: 0.25rem;
+	--mallow-radius-surface: 0.5rem;
+	--mallow-radius-overlay: 0.75rem;
+	--mallow-motion-fast: 100ms;
+	--mallow-motion-standard: 160ms;
+	--mallow-motion-large: 240ms;
+	--mallow-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+	--mallow-target-min: 2.75rem;
+	--mallow-shadow-overlay: 0 8px 24px rgb(41 39 34 / 12%);
+}
+
+[data-mallow-theme='dark'] {
+	color-scheme: dark;
+	--mallow-color-canvas: #252125;
+	--mallow-color-surface: #302a2f;
+	--mallow-color-text: #f6f2e9;
+	--mallow-color-text-muted: #c5b9be;
+	--mallow-color-action: #cba6b8;
+	--mallow-color-on-action: #292722;
+	--mallow-color-action-hover: #d7baca;
+	--mallow-color-action-pressed: #e4cdda;
+	--mallow-color-selection-bg: #46333e;
+	--mallow-color-selection-text: #ead9e1;
+	--mallow-color-border-subtle: #4a4046;
+	--mallow-color-border-control: #8e7883;
+	--mallow-color-focus: #d7baca;
+	--mallow-color-disabled-bg: #40383d;
+	--mallow-color-disabled-text: #c5b9be;
+	--mallow-success-text: #b8d0bd;
+	--mallow-success-bg: #2e3f35;
+	--mallow-warning-text: #e5c791;
+	--mallow-warning-bg: #443823;
+	--mallow-error-text: #f0b6ba;
+	--mallow-error-bg: #4d2d32;
+	--mallow-info-text: #b7d2e2;
+	--mallow-info-bg: #293d49;
+	--mallow-shadow-overlay: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+@media (max-width: 639px) {
+	:root {
+		--mallow-type-display-size: 2.5rem;
+		--mallow-type-display-leading: 2.75rem;
+		--mallow-type-heading-1-size: 2.25rem;
+		--mallow-type-heading-1-leading: 2.625rem;
+		--mallow-type-heading-2-size: 1.75rem;
+		--mallow-type-heading-2-leading: 2.25rem;
+		--mallow-type-heading-3-size: 1.5rem;
+		--mallow-type-heading-3-leading: 2rem;
+		--mallow-type-reading-size: 1.25rem;
+		--mallow-type-reading-leading: 1.875rem;
+		--mallow-type-body-size: 1.125rem;
+		--mallow-type-body-leading: 1.75rem;
+		--mallow-type-control-size: 1rem;
+		--mallow-type-control-leading: 1.5rem;
+		--mallow-type-caption-size: 0.875rem;
+		--mallow-type-caption-leading: 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--mallow-motion-fast: 0ms;
+		--mallow-motion-standard: 0ms;
+		--mallow-motion-large: 0ms;
+	}
+}

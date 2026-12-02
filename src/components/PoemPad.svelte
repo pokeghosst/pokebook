@@ -107,29 +107,31 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 	</div>
 {/snippet}
 
-<div class="notebook" id="poem-notebook">
-	<input
-		class="notebook-header"
-		value={poem.name}
-		onbeforeinput={sanitizeTitle}
-		oninput={(e) => {
-			handleNameChange(sanitizeTitle(e));
-		}}
-		placeholder={$t('workspace.unnamed')}
-	/>
-	<div class="notebook-inner-wrapper">
+<div class="notebook l-poem" id="poem-notebook">
+	<div class="notebook-heading">
+		<input
+			class="notebook-header"
+			value={poem.name}
+			onbeforeinput={sanitizeTitle}
+			oninput={(e) => {
+				handleNameChange(sanitizeTitle(e));
+			}}
+			placeholder={$t('workspace.unnamed')}
+		/>
 		{#if pokehelp.value}
 			<div class="poem-stats">
 				{$t('workspace.words')}: {stats.words} | {$t('workspace.characters')}: {stats.chars} | {$t(
 					'workspace.lines'
 				)}: {stats.lines}
 			</div>
+		{/if}
+	</div>
+	<div class="notebook-inner-wrapper">
+		{#if pokehelp.value}
 			<div class="notebook-paper-overlay poem-syllable-rows" aria-hidden="true">
 				{#each lines as line, i (`syllable-line-${i}`)}
 					{@render syllableLine(syllableCounts[i], line)}
 				{/each}
-				<!-- <div style="color: red; font-size: {fontSize.value}px;">{@html poem.text.split("\n").map((line, i) => `<span style="position: absolute; left: 0;">${syllableCounts[i]}</span>` + line).join("\n")}</div> -->
-				<!-- <div style="color: red; font-size: {fontSize.value}px;">{poem.text}</div> -->
 			</div>
 		{/if}
 		<textarea
@@ -138,7 +140,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			class="paper {justification.value} {pokehelp.value ? 'l-padded-for-pokehelp' : ''}"
 			id="poem-textarea"
 			style="font-size: {fontSize.value}px"
-			bind:this={poemTextarea}
-		></textarea>
+			bind:this={poemTextarea}></textarea>
 	</div>
 </div>

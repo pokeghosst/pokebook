@@ -1,58 +1,105 @@
-@use '../vendors/mq';
-
 .sidebar-nav-wrapper {
+	position: fixed;
+	inset: 0;
 	z-index: 30;
-	display: flex;
+	pointer-events: none;
 }
 
 .sidebar-close-area {
-	@include mq.mq($until: sprout) {
-		position: fixed;
-		background-color: var(--base-color);
-		opacity: 0.25;
-		top: 0;
-		right: 0;
-		height: 100%;
-		width: 100%;
-		transform: translateX(100%);
-		z-index: inherit;
+	position: absolute;
+	inset: 0;
+	background: color-mix(in srgb, var(--mallow-ref-ink) 25%, transparent);
+	backdrop-filter: blur(3px);
+	opacity: 0;
+	transition: opacity var(--mallow-motion-standard) var(--mallow-motion-ease);
+	pointer-events: none;
+
+	&.sidebar-nav--open {
+		opacity: 1;
+		pointer-events: auto;
 	}
 }
 
 .sidebar {
-	position: fixed;
-	top: 0;
-	left: -250px;
-	height: 100%;
-	width: 250px;
-	border-right: 1px solid var(--border-color);
-	z-index: inherit;
-	background-color: var(--base-background);
-}
+	position: absolute;
+	top: 6px;
+	bottom: 6px;
+	left: 6px;
+	display: flex;
+	flex-direction: column;
+	width: min(360px, calc(100% - 12px));
+	background: var(--mallow-color-surface);
+	border: 1px solid var(--mallow-color-border-subtle);
+	border-radius: var(--mallow-radius-overlay);
+	box-shadow: var(--mallow-shadow-overlay);
+	transform: translateX(calc(-100% - 12px));
+	transition:
+		transform var(--mallow-motion-standard) var(--mallow-motion-ease),
+		opacity var(--mallow-motion-standard) var(--mallow-motion-ease);
+	opacity: 0;
+	pointer-events: none;
+	overflow: hidden;
 
-.sidebar-nav--open {
-	left: 0;
-	transform: translateX(0);
+	&.sidebar-nav--open {
+		transform: none;
+		opacity: 1;
+		pointer-events: auto;
+	}
 }
 
 .sidebar-nav-items {
-	margin-top: 2.5rem;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: var(--mallow-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mallow-space-1);
+	scrollbar-width: thin;
+	scrollbar-color: var(--mallow-color-border-subtle) transparent;
+}
+
+.sidebar a {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+	border-radius: var(--mallow-radius-control);
 }
 
 .sidebar-footer {
-	width: 100%;
-	position: absolute;
-	bottom: 0;
-	text-align: left;
-	border-top: 1px solid var(--border-color);
-	padding: 1rem;
-	font-size: 15px;
+	flex: none;
+	border-top: 1px solid var(--mallow-color-border-subtle);
+	padding: var(--mallow-space-3) var(--mallow-space-4);
+	font-size: var(--mallow-type-caption-size);
+
+	button {
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		padding: var(--mallow-space-2) var(--mallow-space-3);
+		border-radius: var(--mallow-radius-control);
+		text-align: left;
+		color: var(--mallow-color-text);
+		transition: background var(--mallow-motion-fast) var(--mallow-motion-ease);
+
+		&:hover {
+			background: var(--mallow-color-selection-bg);
+		}
+	}
 
 	ul {
 		display: flex;
+		list-style: none;
+	}
+}
 
-		li:first-of-type {
-			margin-right: 10px;
-		}
+@media (max-width: 800px) {
+	.sidebar {
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: min(360px, calc(100% - 24px));
+		border-radius: 0 var(--mallow-radius-overlay) var(--mallow-radius-overlay) 0;
+		transform: translateX(calc(-100% - 24px));
 	}
 }

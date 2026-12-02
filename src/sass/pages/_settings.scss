@@ -1,4 +1,43 @@
 .settings-container {
-	width: 91%;
-	margin: 2.5rem auto 0 auto;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	width: 100%;
+	max-width: 480px;
+	margin: 0 auto;
+	padding: var(--mallow-space-6) var(--mallow-space-4) 120px;
+	scrollbar-width: thin;
+	scrollbar-color: var(--mallow-color-border-subtle) transparent;
+}
+
+.page-title {
+	font-family: var(--mallow-font-serif);
+	font-size: var(--mallow-type-heading-2-size);
+	line-height: var(--mallow-type-heading-2-leading);
+	margin-bottom: var(--mallow-space-5);
+}
+
+.settings-export {
+	margin-top: var(--mallow-space-6);
+	border-top: 1px solid var(--mallow-color-border-subtle);
+	padding-top: var(--mallow-space-5);
+
+	h4 {
+		font-family: var(--mallow-font-sans);
+		font-size: 1rem;
+		font-weight: 500;
+		margin: var(--mallow-space-4) 0 var(--mallow-space-2);
+	}
+
+	form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--mallow-space-3);
+	}
+
+	input[type='file'] {
+		color: var(--mallow-color-text-muted);
+		font-size: 0.875rem;
+	}
 }

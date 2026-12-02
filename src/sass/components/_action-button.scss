@@ -1,20 +1,40 @@
 .action-button {
-	border-radius: 12px;
-	padding: 0.5rem 0.8rem;
-	margin: 0 0.5rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 10px 20px;
+	font-family: var(--mallow-font-sans);
+	font-size: var(--mallow-type-control-size);
+	line-height: 1.4;
+	font-weight: var(--mallow-type-control-weight);
+	border-radius: var(--mallow-radius-control);
+	border: var(--mallow-border-width) solid transparent;
+	transition:
+		background var(--mallow-motion-fast) var(--mallow-motion-ease),
+		color var(--mallow-motion-fast) var(--mallow-motion-ease),
+		border-color var(--mallow-motion-fast) var(--mallow-motion-ease);
 
 	&:hover {
-		background-color: var(--list-item-hover-color);
-		outline: none;
-		color: var(--base-color);
+		background: var(--mallow-color-selection-bg);
 	}
 }
 
 .action-button--primary {
-	background: var(--base-color);
-	color: var(--base-background);
+	background: var(--mallow-color-action);
+	color: var(--mallow-color-on-action);
+
+	&:hover {
+		background: var(--mallow-color-action-hover);
+	}
 }
 
 .action-button--secondary {
-	outline: 1px solid var(--border-color-darker);
+	border-color: var(--mallow-color-border-control);
+	color: var(--mallow-color-action);
+	background: transparent;
+
+	&:hover {
+		background: var(--mallow-color-selection-bg);
+	}
 }

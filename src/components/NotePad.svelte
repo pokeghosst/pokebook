@@ -62,7 +62,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 	}
 </script>
 
-<div class="notebook">
+<div class="notebook l-note">
 	<div class="notebook-header">{$t('workspace.note')}</div>
 	<div>
 		<textarea
@@ -71,7 +71,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			class="paper"
 			id="note-textarea"
 			style={`font-size: ${fontSize.value}px`}
-			bind:this={noteTextarea}
-		></textarea>
+			bind:this={noteTextarea}></textarea>
 	</div>
 </div>

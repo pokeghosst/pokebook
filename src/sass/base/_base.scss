@@ -1,17 +1,60 @@
 body {
-	background-color: var(--base-background);
-	color: var(--base-color);
-	font-family:
-		Lato,
-		system-ui,
-		-apple-system,
-		BlinkMacSystemFont,
-		'Segoe UI',
-		Roboto,
-		Oxygen,
-		Ubuntu,
-		Cantarell,
-		'Open Sans',
-		'Helvetica Neue',
-		sans-serif;
+	height: 100dvh;
+	overflow: hidden;
+	background-color: var(--mallow-color-canvas);
+	color: var(--mallow-color-text);
+	font-family: var(--mallow-font-sans);
+	font-size: 18px;
+	line-height: 1.55;
+}
+
+@media (max-width: 540px) {
+	body {
+		font-size: 17px;
+	}
+}
+
+.app-root {
+	height: 100%;
+}
+
+::selection {
+	background: var(--mallow-color-selection-bg);
+	color: var(--mallow-color-selection-text);
+}
+
+:focus-visible {
+	outline: var(--mallow-focus-width) solid var(--mallow-color-focus);
+	outline-offset: var(--mallow-focus-offset);
+}
+
+a {
+	color: var(--mallow-color-action);
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	color: var(--mallow-color-action-hover);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--mallow-font-serif);
+	font-weight: 400;
+	line-height: 1.15;
+}
+
+button:disabled {
+	cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
 }

@@ -1,0 +1,21 @@
+:root {
+	--base-background: var(--mallow-color-canvas);
+	--base-color: var(--mallow-color-text);
+	--notebook-header-bg: var(--mallow-color-surface);
+	--notebook-header-color: var(--mallow-color-text);
+	--notebook-paper-background: var(--mallow-color-surface);
+	--notebook-paper-line: var(--mallow-color-border-subtle);
+	--notebook-box-shadow-bg: var(--mallow-color-canvas);
+	--notebook-box-shadow-line: var(--mallow-color-border-subtle);
+	--border-color: var(--mallow-color-border-subtle);
+	--border-color-darker: var(--mallow-color-border-control);
+	--list-item-hover-color: var(--mallow-color-selection-bg);
+	--box-shadow-color1: rgb(41 39 34 / 10%);
+	--box-shadow-color2: rgb(41 39 34 / 5%);
+	--action-button-primary: var(--mallow-color-action);
+	--action-button-secondary: var(--mallow-color-border-control);
+	--select-background: var(--mallow-color-surface);
+	--select-text-color: var(--mallow-color-text);
+	--round-button-background: var(--mallow-color-surface);
+	--notebook-text-color: var(--mallow-color-text);
+}

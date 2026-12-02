@@ -1,23 +1,19 @@
 .list-item {
-	border-bottom: 1px solid var(--border-color);
-	width: 100%;
-	padding: 1rem;
 	display: flex;
-	text-align: left;
 	align-items: center;
-
-	&:hover {
-		background-color: var(--list-item-hover-color);
-	}
+	gap: var(--mallow-space-3);
+	min-height: 44px;
+	padding: var(--mallow-space-2) var(--mallow-space-3);
+	border-radius: var(--mallow-radius-control);
+	text-align: left;
+	color: var(--mallow-color-text);
+	transition: background var(--mallow-motion-fast) var(--mallow-motion-ease);
 
 	svg {
-		width: 1.25rem;
-		height: 1.25rem;
-		margin-right: 0.5rem;
-	}
-
-	span {
-		text-align: left;
+		width: 18px;
+		height: 18px;
+		flex: none;
+		color: var(--mallow-color-text-muted);
 	}
 
 	.list-poem {
@@ -26,7 +22,7 @@
 		padding-right: 6px;
 
 		&-name {
-			font-weight: bold;
+			font-weight: 500;
 		}
 
 		&-time {
@@ -34,4 +30,9 @@
 			text-align: right;
 		}
 	}
+}
+
+.list-item:hover,
+a:hover > .list-item {
+	background: var(--mallow-color-selection-bg);
 }

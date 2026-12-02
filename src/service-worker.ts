@@ -4,13 +4,11 @@
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 
-// Ensures that the `$service-worker` import has proper type definitions
+// Ensures that the `$app/*` imports have proper type definitions
 /// <reference types="@sveltejs/kit" />
 
-// Only necessary if you have an import from `$env/static/public`
-/// <reference types="../.svelte-kit/ambient.d.ts" />
-
-import { build, files, version } from '$service-worker';
+import { assets, immutable, prerendered } from '$app/manifest';
+import { version } from '$app/env';
 
 // This gives `self` the correct types
 const self = globalThis.self as unknown as ServiceWorkerGlobalScope;
@@ -21,8 +19,9 @@ const CACHE = `cache-${version}`;
 const ROUTES = ['/', '/stash', '/settings', '/privacy', '/terms', '/stash/poem'];
 
 const ASSETS = [
-	...build, // the app itself
-	...files, // everything in `static`
+	...immutable.map((file) => file.path), // the app itself
+	...assets.map((file) => file.path), // everything in `static`
+	...prerendered.map((page) => page.path), // prerendered pages
 	...ROUTES
 ];
 
@@ -57,7 +56,7 @@ self.addEventListener('fetch', (event) => {
 		const url = new URL(event.request.url);
 		const cache = await caches.open(CACHE);
 
-		// `build`/`files` can always be served from the cache
+		// `ASSETS` can always be served from the cache
 		if (ASSETS.includes(url.pathname)) {
 			const response = await cache.match(url.pathname);
 

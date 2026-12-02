@@ -1,4 +1,5 @@
 export const dayThemes = [
+	{ value: 'mallow', label: 'themes.mallow' },
 	{ value: 'vanilla', label: 'themes.vanilla' },
 	{ value: 'strawberry', label: 'themes.strawberry' },
 	{ value: 'lemon', label: 'themes.lemon' },

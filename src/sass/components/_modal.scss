@@ -1,10 +1,8 @@
 .backdrop {
 	position: fixed;
-	top: 0;
-	bottom: 0;
-	right: 0;
-	left: 0;
-	background: rgba(0, 0, 0, 0.5);
+	inset: 0;
+	background: color-mix(in srgb, var(--mallow-ref-ink) 30%, transparent);
+	backdrop-filter: blur(3px);
 	z-index: 40;
 }
 
@@ -17,37 +15,64 @@
 	flex-direction: column;
 	width: calc(100vw - 2rem);
 	max-width: 500px;
-	max-height: calc(100vh - 2rem);
-	background-color: var(--base-background);
-	border-radius: 8px;
+	max-height: calc(100dvh - 2rem);
+	background: var(--mallow-color-surface);
+	border: var(--mallow-border-width) solid var(--mallow-color-border-subtle);
+	border-radius: var(--mallow-radius-overlay);
+	box-shadow: var(--mallow-shadow-overlay);
+	overflow: hidden;
 	z-index: 50;
 }
 
 .modal-title-bar {
 	display: flex;
-	justify-content: right;
-	border-bottom: 1px solid var(--border-color);
-	height: 56px;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--mallow-space-3);
+	padding: var(--mallow-space-5) var(--mallow-space-5) var(--mallow-space-4);
+	border-bottom: 1px solid var(--mallow-color-border-subtle);
+	flex: none;
 }
 
 .modal-title {
-	font-size: 18px;
+	font-family: var(--mallow-font-serif);
+	font-size: var(--mallow-type-heading-3-size);
+	line-height: var(--mallow-type-heading-3-leading);
 	flex: 1 1 auto;
-	margin: 15px 0 0 16px;
 }
 
 .modal-title-side {
 	display: flex;
 	flex: none;
-	width: 3.5em;
 	justify-content: center;
 
+	button {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: var(--mallow-radius-control);
+		color: var(--mallow-color-text-muted);
+		transition:
+			background var(--mallow-motion-fast) var(--mallow-motion-ease),
+			color var(--mallow-motion-fast) var(--mallow-motion-ease);
+
+		&:hover {
+			background: var(--mallow-color-selection-bg);
+			color: var(--mallow-color-text);
+		}
+	}
+
 	svg {
-		fill: var(--base-color);
-		width: 24px;
+		width: 20px;
+		height: 20px;
 	}
 }
 
 .modal-content {
-	padding: 10px 20px 20px;
+	padding: var(--mallow-space-5);
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--mallow-color-border-subtle) transparent;
 }

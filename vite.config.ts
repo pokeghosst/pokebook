@@ -1,11 +1,30 @@
+import adapterAuto from '@sveltejs/adapter-auto';
+import adapterStatic from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import dotenv from 'dotenv';
 import devtoolsJson from 'vite-plugin-devtools-json';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { defineConfig } from 'vite';
+import { SvelteKitPWA } from '@katama-labs/vite-pwa-sveltekit';
+
+dotenv.config();
 
 export default defineConfig({
 	plugins: [
-		sveltekit(),
+		sveltekit({
+			preprocess: vitePreprocess(),
+			alias: { $lib: './src/lib' },
+			adapter:
+				process.env.ADAPTER === 'static'
+					? adapterStatic({
+							pages: 'build',
+							assets: 'build',
+							fallback: '404.html',
+							precompress: false,
+							strict: false
+						})
+					: adapterAuto()
+		}),
 		SvelteKitPWA({
 			devOptions: {
 				enabled: true
@@ -16,8 +35,8 @@ export default defineConfig({
 				description: 'The ultimate digital notebook for writing poetry.',
 				start_url: '/',
 				display: 'standalone',
-				background_color: '#ffffff',
-				theme_color: '#bbad5d',
+				background_color: '#F6F2E9',
+				theme_color: '#7C5265',
 				scope: '/',
 				icons: [
 					{
