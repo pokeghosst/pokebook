@@ -27,6 +27,9 @@
 		"format": "prettier --write .",
 		"prepare": "husky"
 	},
+	"imports": {
+		"#lib/*": "./src/lib/"
+	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-auto": "^8.0.0",
@@ -37,7 +40,7 @@
 		"@types/node": "^26.1.2",
 		"@typescript-eslint/eslint-plugin": "^8.65.0",
 		"@typescript-eslint/parser": "^8.65.0",
-		"@katama-labs/vite-pwa-sveltekit": "^2.0.0",
+		"@vite-pwa/sveltekit": "^2.0.0",
 		"cross-env": "^10.1.0",
 		"dotenv": "^17.4.2",
 		"eslint": "^10.8.0",
