@@ -17,7 +17,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
+	import { padFonts } from '#lib/constants/PadFonts';
+	import { font, justification } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
+	import { AlignCenter, AlignLeft, AlignRight, ChevronDown } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
+	import FontSize from './FontSize.svelte';
 
 	interface Props {
 		children: Snippet;
@@ -27,5 +32,42 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 </script>
 
 <div class="toolbar">
-	<div class="toolbar-menu">{@render children()}</div>
+	<div class="toolbar-menu">
+		<div class="button-group">
+			<button
+				onclick={() => (justification.value = 'left')}
+				class={`button ${justification.value === 'left' ? 'active' : ''}`}
+			>
+				<AlignLeft />
+			</button>
+			<button
+				onclick={() => (justification.value = 'center')}
+				class={`button ${justification.value === 'center' ? 'active' : ''}`}
+			>
+				<AlignCenter />
+			</button>
+			<button
+				onclick={() => (justification.value = 'right')}
+				class={`button ${justification.value === 'right' ? 'active' : ''}`}
+			>
+				<AlignRight />
+			</button>
+		</div>
+		<div class="settings-select">
+			<select bind:value={font.value} style="margin: 0; min-width: 130px;">
+				{#each padFonts as option, i (`option.label-${i}`)}
+					<option value={option.value}>
+						{['sans', 'serif'].includes(option.value)
+							? $t(`workspace.${option.label}`)
+							: option.label}
+					</option>
+				{/each}
+			</select>
+			<div class="settings-select-chevron-wrapper" style="margin-top: -5px">
+				<ChevronDown />
+			</div>
+		</div>
+		<FontSize />
+		{@render children()}
+	</div>
 </div>
