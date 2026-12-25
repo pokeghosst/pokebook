@@ -1,4 +1,4 @@
-import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '$lib/util/constants';
+import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '#lib/util/constants';
 import toast from 'svelte-5-french-toast';
 
 export async function sharePoem(poemName: string, poemBody: string, toastMessage: string) {

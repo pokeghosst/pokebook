@@ -17,9 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { navMenuItems } from '$lib/constants/NavMenuItems';
-	import { sidebarOpen } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
+	import { navMenuItems } from '#lib/constants/NavMenuItems';
+	import { sidebarOpen } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
 	import { modals } from 'svelte-modals';
 	import { createBubbler, run } from 'svelte/legacy';
 	import AboutModal from './AboutModal.svelte';

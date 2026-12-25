@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { activeLanguage, sidebarOpen, pokehelp } from '$lib/state.svelte';
+	import { activeLanguage, sidebarOpen, pokehelp } from '#lib/state.svelte';
 	import hotkeys from 'hotkeys-js';
 	import Menu from 'lucide-svelte/icons/menu';
 	import PencilRuler from 'lucide-svelte/icons/pencil-ruler';

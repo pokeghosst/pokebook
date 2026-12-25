@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fontSize } from '$lib/state.svelte';
+	import { fontSize } from '#lib/state.svelte';
 	import Minus from 'lucide-svelte/icons/minus';
 	import Plus from 'lucide-svelte/icons/plus';
 

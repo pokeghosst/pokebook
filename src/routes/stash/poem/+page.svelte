@@ -18,14 +18,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { sharePoem } from '$lib/actions/sharePoem';
-	import type { OnlyNote, OnlyPoem } from '$lib/schema/poem.schema';
-	import { deletePoem, getPoem, updatePoem } from '$lib/services/poem.service';
-	import { currentPoemUri, safeToClose } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
-	import type { InputChangeEvent, InputChangeHandler } from '$lib/types';
-	import { debounceWithState } from '$lib/util';
-	import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '$lib/util/constants';
+	import { sharePoem } from '#lib/actions/sharePoem';
+	import type { OnlyNote, OnlyPoem } from '#lib/schema/poem.schema';
+	import { deletePoem, getPoem, updatePoem } from '#lib/services/poem.service';
+	import { currentPoemUri, safeToClose } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
+	import type { InputChangeEvent, InputChangeHandler } from '#lib/types';
+	import { debounceWithState } from '#lib/util';
+	import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '#lib/util/constants';
 	import Share2 from 'lucide-svelte/icons/share-2';
 	import Trash2 from 'lucide-svelte/icons/trash-2';
 	import { onMount, setContext } from 'svelte';

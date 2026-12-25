@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { CURRENT_VERSION } from '$lib/constants/version';
+	import { CURRENT_VERSION } from '#lib/constants/version';
 	import {
 		activeLanguage,
 		dayTheme,
@@ -26,8 +26,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 		safeToClose,
 		sidebarOpen,
 		themeMode
-	} from '$lib/state.svelte';
-	import { loadTranslations } from '$lib/translations';
+	} from '#lib/state.svelte';
+	import { loadTranslations } from '#lib/translations';
 	import { onMount } from 'svelte';
 	import { Toaster } from 'svelte-5-french-toast';
 	import { modals, Modals } from 'svelte-modals';

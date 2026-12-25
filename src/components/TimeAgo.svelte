@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import formatTimeAgo from '$lib/time/formatTimeAgo';
+	import formatTimeAgo from '#lib/time/formatTimeAgo';
 
 	let { timestamp, locale }: { timestamp: number; locale: string } = $props();
 </script>

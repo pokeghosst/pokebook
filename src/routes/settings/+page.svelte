@@ -18,14 +18,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 <script lang="ts">
 	import { page } from '$app/state';
-	import { dayThemes } from '$lib/constants/DayThemes';
-	import { localizationLanguages } from '$lib/constants/LocalizationLanguages';
-	import { nightThemes } from '$lib/constants/NightThemes';
-	import { themeModes } from '$lib/constants/themeModes';
-	import { exportPoems, importPoems } from '$lib/services/migration.service';
-	import { activeLanguage, dayTheme, nightTheme, pokehelp, themeMode } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
-	import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '$lib/util/constants';
+	import { dayThemes } from '#lib/constants/DayThemes';
+	import { localizationLanguages } from '#lib/constants/LocalizationLanguages';
+	import { nightThemes } from '#lib/constants/NightThemes';
+	import { themeModes } from '#lib/constants/themeModes';
+	import { exportPoems, importPoems } from '#lib/services/migration.service';
+	import { activeLanguage, dayTheme, nightTheme, pokehelp, themeMode } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
+	import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '#lib/util/constants';
 	import { onMount } from 'svelte';
 	import toast from 'svelte-5-french-toast';
 	import SettingsSelect from '../../components/SettingsSelect.svelte';

@@ -16,8 +16,8 @@ You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
-import type { InvokeArgs } from '$lib/util/tauri';
-import { invoke } from '$lib/util/tauri.js';
+import type { InvokeArgs } from '#lib/util/tauri';
+import { invoke } from '#lib/util/tauri.js';
 import type {
 	GetOptions,
 	GetResult,

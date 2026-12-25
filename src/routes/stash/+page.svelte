@@ -19,10 +19,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import type { PoemMeta } from '$lib/schema/manifest.schema';
-	import { listPoems } from '$lib/services/poem.service';
-	import { currentPoemUri, activeLanguage } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
+	import type { PoemMeta } from '#lib/schema/manifest.schema';
+	import { listPoems } from '#lib/services/poem.service';
+	import { currentPoemUri, activeLanguage } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
 	import { onMount } from 'svelte';
 	import TimeAgo from '../../components/TimeAgo.svelte';
 

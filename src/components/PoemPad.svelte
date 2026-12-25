@@ -17,10 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import type { OnlyPoem } from '$lib/schema/poem.schema';
-	import { fontSize, justification, pokehelp } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
-	import type { InputChangeEvent, InputChangeHandler } from '$lib/types';
+	import type { OnlyPoem } from '#lib/schema/poem.schema';
+	import { fontSize, justification, pokehelp } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
+	import type { InputChangeEvent, InputChangeHandler } from '#lib/types';
 	import { getContext, onMount } from 'svelte';
 
 	let poem = getContext<OnlyPoem>('poem');
@@ -138,7 +138,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			class="paper {justification.value} {pokehelp.value ? 'l-padded-for-pokehelp' : ''}"
 			id="poem-textarea"
 			style="font-size: {fontSize.value}px"
-			bind:this={poemTextarea}
-		></textarea>
+			bind:this={poemTextarea}></textarea>
 	</div>
 </div>

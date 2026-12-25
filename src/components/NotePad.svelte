@@ -17,10 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import type { OnlyNote } from '$lib/schema/poem.schema';
-	import { fontSize } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
-	import type { InputChangeHandler } from '$lib/types';
+	import type { OnlyNote } from '#lib/schema/poem.schema';
+	import { fontSize } from '#lib/state.svelte';
+	import { t } from '#lib/translations';
+	import type { InputChangeHandler } from '#lib/types';
 	import { getContext, onMount } from 'svelte';
 
 	let note = getContext<OnlyNote>('note');
@@ -71,7 +71,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			class="paper"
 			id="note-textarea"
 			style={`font-size: ${fontSize.value}px`}
-			bind:this={noteTextarea}
-		></textarea>
+			bind:this={noteTextarea}></textarea>
 	</div>
 </div>
