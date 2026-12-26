@@ -17,9 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { padFonts } from '#lib/constants/PadFonts';
-	import { font, justification } from '#lib/state.svelte';
-	import { t } from '#lib/translations';
+	import { padFonts } from '#lib/constants/PadFonts.ts';
+	import { font, justification } from '#lib/state.svelte.ts';
+	import { t } from '#lib/translations/index.ts';
 	import { AlignCenter, AlignLeft, AlignRight, ChevronDown } from 'lucide-svelte';
 	import type { Snippet } from 'svelte';
 	import FontSize from './FontSize.svelte';

@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { font, fullWidthPad, padPositions } from '#lib/state.svelte';
+	import { font, fullWidthPad, padPositions } from '#lib/state.svelte.ts';
 	import hotkeys from 'hotkeys-js';
 	import ArrowRightLeft from 'lucide-svelte/icons/arrow-right-left';
 	import ChevronsLeftRight from 'lucide-svelte/icons/chevrons-left-right';

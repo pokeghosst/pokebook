@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { t } from '#lib/translations';
+	import { t } from '#lib/translations/index.ts';
 
 	const hotkeys = [
 		{

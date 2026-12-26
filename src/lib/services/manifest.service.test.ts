@@ -16,7 +16,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
-import type { ManifestRecord } from '#lib/schema/manifest.schema';
+import type { ManifestRecord } from '#lib/schema/manifest.schema.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Directory, Encoding, Filesystem } from '../plugins/Filesystem';
 import { isPathExists } from '../util/filesystem';

@@ -17,13 +17,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import { sharePoem } from '#lib/actions/sharePoem';
-	import { Preferences } from '#lib/plugins/Preferences';
-	import type { OnlyNote, OnlyPoem } from '#lib/schema/poem.schema';
-	import { savePoem } from '#lib/services/poem.service';
-	import { t } from '#lib/translations';
-	import type { InputChangeEvent, InputChangeHandler } from '#lib/types';
-	import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '#lib/util/constants';
+	import { sharePoem } from '#lib/actions/sharePoem.ts';
+	import { Preferences } from '#lib/plugins/Preferences.ts';
+	import type { OnlyNote, OnlyPoem } from '#lib/schema/poem.schema.ts';
+	import { savePoem } from '#lib/services/poem.service.ts';
+	import { t } from '#lib/translations/index.ts';
+	import type { InputChangeEvent, InputChangeHandler } from '#lib/types.ts';
+	import { GLOBAL_TOAST_POSITION, GLOBAL_TOAST_STYLE } from '#lib/util/constants.ts';
 	import hotkeys from 'hotkeys-js';
 	import Save from 'lucide-svelte/icons/save';
 	import Share2 from 'lucide-svelte/icons/share-2';

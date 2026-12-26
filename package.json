@@ -28,7 +28,8 @@
 		"prepare": "husky"
 	},
 	"imports": {
-		"#lib/*": "./src/lib/"
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

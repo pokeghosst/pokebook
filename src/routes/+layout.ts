@@ -1,6 +1,5 @@
-import { Preferences } from '#lib/plugins/Preferences';
-import { activeLanguage } from '#lib/state.svelte';
-import { loadTranslations } from '#lib/translations';
+import { activeLanguage } from '#lib/state.svelte.ts';
+import { loadTranslations } from '#lib/translations/index.ts';
 import '../sass/main.scss';
 
 export const prerender = true;
