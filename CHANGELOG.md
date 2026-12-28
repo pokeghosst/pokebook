@@ -1,5 +1,17 @@
 # Changelog
 
+## [v3.4.1] - 2026-12-28
+
+### Changed
+
+- Allow whitespace in poem and note
+
+### Fixed
+
+- Refactor toolbar to children snippet
+- Bump vulnerable dependencies
+- Change $lib alias to #lib
+
 ## [v3.4] - 2026-09-13
 
 ### Added
