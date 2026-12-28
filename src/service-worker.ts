@@ -10,10 +10,10 @@
 // Only necessary if you have an import from `$env/static/public`
 /// <reference types="../.svelte-kit/ambient.d.ts" />
 
-import { build, files, version } from '$service-worker';
-
-// This gives `self` the correct types
-const self = globalThis.self as unknown as ServiceWorkerGlobalScope;
+import { self } from '$app/service-worker';
+import { version } from '$app/env';
+import { immutable, assets } from '$app/manifest';
+import { resolve } from '$app/paths';
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
@@ -21,8 +21,8 @@ const CACHE = `cache-${version}`;
 const ROUTES = ['/', '/stash', '/settings', '/privacy', '/terms', '/stash/poem'];
 
 const ASSETS = [
-	...build, // the app itself
-	...files, // everything in `static`
+	...immutable.map((asset) => resolve(asset.path)), // the Vite output
+	...assets.map((asset) => resolve(asset.path)), // everything in `static`
 	...ROUTES
 ];
 

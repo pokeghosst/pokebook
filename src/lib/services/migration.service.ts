@@ -16,7 +16,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
-import type { Poem } from '$lib/schema/poem.schema';
+import type { Poem } from '#lib/schema/poem.schema.ts';
 import {
 	BlobReader,
 	BlobWriter,
@@ -86,9 +86,10 @@ export async function importPoems(event: SubmitEvent) {
 		const contents = await entry.getData(textWriter);
 		try {
 			return {
-				contents: new XMLParser(
-					{ parseTagValue: false } /* Leave number-only tag values as strings */
-				).parse(contents) as Poem,
+				contents: new XMLParser({
+					parseTagValue: false /* Leave number-only tag values as strings */,
+					trimValues: false /* Preserve whitespases */
+				}).parse(contents) as Poem,
 				timestamp: Number.isNaN(timestamp) ? Date.now() : timestamp
 			};
 		} catch (e) {

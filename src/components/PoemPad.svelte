@@ -17,10 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 -->
 
 <script lang="ts">
-	import type { OnlyPoem } from '$lib/schema/poem.schema';
-	import { fontSize, justification, pokehelp } from '$lib/state.svelte';
-	import { t } from '$lib/translations';
-	import type { InputChangeEvent, InputChangeHandler } from '$lib/types';
+	import type { OnlyPoem } from '#lib/schema/poem.schema.ts';
+	import { fontSize, justification, pokehelp } from '#lib/state.svelte.ts';
+	import { t } from '#lib/translations/index.ts';
+	import type { InputChangeEvent, InputChangeHandler } from '#lib/types.ts';
 	import { getContext, onMount } from 'svelte';
 
 	let poem = getContext<OnlyPoem>('poem');
@@ -35,7 +35,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 	// Overlays
 	let stats: Record<string, string | number> = $derived(countStats(poem.text));
 	let syllableCounts: number[] = $derived(
-		syllable && pokehelp.value ? lines.map((line) => syllable!(line)) : []
+		syllable && pokehelp.value ? lines.map((line: string) => syllable!(line)) : []
 	);
 
 	$effect(() => {
@@ -138,7 +138,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 			class="paper {justification.value} {pokehelp.value ? 'l-padded-for-pokehelp' : ''}"
 			id="poem-textarea"
 			style="font-size: {fontSize.value}px"
-			bind:this={poemTextarea}
-		></textarea>
+			bind:this={poemTextarea}></textarea>
 	</div>
 </div>
