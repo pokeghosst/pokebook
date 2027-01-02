@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.2] - 2027-01-02
+
+### Fixed
+
+- Update dependency versions
+- Override vulnerable dependency versions
+
 ## [v3.4.1] - 2026-12-28
 
 ### Changed
